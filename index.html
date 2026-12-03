@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{НАЗВА}}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162546;
+      --blue: #172d70;
+      --paper: #f5f7fc;
+      --white: #fff;
+      --accent: #ffe58c;
+      --line: #bdc9e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 "Trebuchet MS", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, 68rem);
+      margin-inline: auto;
+    }
+
+    .hero {
+      padding-block: clamp(3rem, 10vw, 8rem);
+      background: var(--blue);
+      color: var(--white);
+      border-block-end: .45rem solid var(--accent);
+    }
+
+    h1, h2 {
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    h1 {
+      max-width: 18ch;
+      font-size: clamp(2.75rem, 8vw, 6.75rem);
+      letter-spacing: -.045em;
+    }
+
+    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+
+    p {
+      max-width: 58ch;
+      margin: 1rem 0 0;
+    }
+
+    .hero p { font-size: clamp(1.125rem, 2.5vw, 1.5rem); }
+
+    main {
+      display: grid;
+      gap: 2.5rem;
+      padding-block: clamp(2rem, 6vw, 5rem);
+    }
+
+    .services p { white-space: pre-line; }
+
+    .contacts {
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 0 1.5rem 1.5rem;
+      background: var(--white);
+    }
+
+    .call {
+      display: inline-grid;
+      min-width: min(100%, 13rem);
+      min-height: 3rem;
+      margin-top: 1.5rem;
+      padding: .6rem 1rem;
+      place-items: center;
+      border-radius: .5rem;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .call:hover { text-decoration: underline; }
+
+    .call:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 48rem) {
+      main {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>{{НАЗВА}}</h1>
+      <p>{{ОПИС}}</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="services" aria-labelledby="services-title">
+      <h2 id="services-title">Послуги й ціни</h2>
+      <p>{{ПОСЛУГИ}}</p>
+    </section>
+
+    <section class="contacts" aria-labelledby="contacts-title">
+      <h2 id="contacts-title">Контакти</h2>
+      <p>{{АДРЕСА}}<br>{{ГОДИНИ}}</p>
+      <a class="call" href="tel:{{ТЕЛЕФОН}}">Зателефонувати</a>
+    </section>
+  </main>
+</body>
+</html>
