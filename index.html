@@ -59,7 +59,7 @@
 
     main {
       display: grid;
-      gap: 2.5rem;
+      gap: clamp(1.5rem, 5vw, 2.5rem);
       padding-block: clamp(2rem, 6vw, 5rem);
     }
 
@@ -72,13 +72,29 @@
       background: var(--white);
     }
 
-    .call {
-      display: inline-grid;
-      min-width: min(100%, 13rem);
+    .hours {
+      margin: 1rem 0 0;
+    }
+
+    .hours dt { font-weight: 700; }
+
+    .hours dd {
+      margin: .25rem 0 0;
+      white-space: pre-line;
+    }
+
+    .contact-actions {
+      display: grid;
+      gap: .75rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-button {
+      display: grid;
       min-height: 3rem;
-      margin-top: 1.5rem;
       padding: .6rem 1rem;
       place-items: center;
+      border: 1px solid var(--blue);
       border-radius: .5rem;
       background: var(--blue);
       color: var(--white);
@@ -87,9 +103,14 @@
       text-decoration: none;
     }
 
-    .call:hover { text-decoration: underline; }
+    .contact-button.secondary {
+      background: var(--white);
+      color: var(--blue);
+    }
 
-    .call:focus-visible {
+    .contact-button:hover { text-decoration: underline; }
+
+    .contact-button:focus-visible {
       outline: 3px solid var(--blue);
       outline-offset: 4px;
     }
@@ -118,8 +139,16 @@
 
     <section class="contacts" aria-labelledby="contacts-title">
       <h2 id="contacts-title">Контакти</h2>
-      <p>Київ, вул. Прикладна, 1<br>Пн-Нд 10:00-20:00</p>
-      <a class="call" href="tel:+380000000000">Зателефонувати</a>
+      <p>Київ, вул. Прикладна, 1</p>
+      <dl class="hours">
+        <dt>Години роботи</dt>
+        <dd>Пн-Нд 10:00-20:00</dd>
+      </dl>
+      <div class="contact-actions">
+        <a class="contact-button" href="tel:+380000000000">Зателефонувати</a>
+        <a class="contact-button secondary" href="https://maps.google.com/">Відкрити на карті</a>
+        <a class="contact-button secondary" href="https://instagram.com/">Instagram</a>
+      </div>
     </section>
   </main>
 </body>
